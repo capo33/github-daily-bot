@@ -5,9 +5,12 @@ from pathlib import Path
 
 class DailyActivityBot:
     def __init__(self):
-        self.data_dir = Path("../data")
+        # Find the project root (one level above scripts/)
+        self.project_dir = Path(__file__).resolve().parents[1]
+        self.data_dir = self.project_dir / "data"
         self.csv_file = self.data_dir / "daily_activity.csv"
-        self.data_dir.mkdir(exist_ok=True)
+
+        self.data_dir.mkdir(parents=True, exist_ok=True)
 
     def get_today(self):
         return datetime.now(UTC).date().isoformat()
